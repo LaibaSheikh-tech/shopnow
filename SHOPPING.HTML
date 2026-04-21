@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEBAZAAR - Premium Fashion Destination</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-light: #f5f1e8;
+            --accent-gold: #d4a574;
+            --accent-purple: #6b4e71;
+            --text-dark: #16213e;
+            --text-light: #ffffff;
+            --success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 100%);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: linear-gradient(90deg, #1a1a2e 0%, #2d1b3d 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(212, 165, 116, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a, .nav-links button {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a::after, .nav-links button::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, .nav-links button:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ===== SUBSCRIPTION BUTTON ===== */
+        .subscription-btn {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(212, 165, 116, 0.8);
+            }
+        }
+
+        .subscription-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.8);
+        }
+
+        .subscription-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(45, 27, 61, 0.95) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23d4a574" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,128C1248,117,1344,107,1392,101.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero-content {
+            z-index: 10;
+            text-align: center;
+            animation: slideUp 1s ease 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple), var(--accent-gold));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* ===== MODULES SECTION ===== */
+        .modules {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(212, 165, 116, 0.05));
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .module-card:hover::before {
+            left: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .module-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .module-card button {
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .module-card button:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== PRICE RANGE FILTER ===== */
+        .price-filter-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-filter-box h3 {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .price-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        .price-input-group input {
+            width: 100px;
+            padding: 0.7rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .price-input-group input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .price-input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .price-range-slider {
+            margin-bottom: 1.5rem;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(212, 165, 116, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(212, 165, 116, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .filter-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== SUBSCRIPTION SECTION ===== */
+        .subscription-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(107, 78, 113, 0.1));
+            text-align: center;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .subscription-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .plan-card.premium {
+            border-color: var(--accent-gold);
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(107, 78, 113, 0.1));
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.3);
+        }
+
+        .plan-card.premium:hover {
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .plan-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-card h3 {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== VIP SECTION ===== */
+        .vip-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(107, 78, 113, 0.15), rgba(212, 165, 116, 0.05));
+            text-align: center;
+        }
+
+        .vip-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid var(--accent-gold);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-content::before {
+            content: '★';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 200px;
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vip-content h3 {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .vip-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .vip-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== AI SHOPPING ASSISTANT ===== */
+        .ai-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, rgba(212, 165, 116, 0.05), transparent);
+            text-align: center;
+        }
+
+        .ai-card {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .ai-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse-icon 2s infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0 rgba(212, 165, 116, 0.5));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px rgba(212, 165, 116, 0.8));
+            }
+        }
+
+        .ai-card h3 {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .ai-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .ai-feature {
+            background: rgba(212, 165, 116, 0.1);
+            border-left: 3px solid var(--accent-gold);
+            padding: 1rem;
+            border-radius: 5px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .ai-feature:hover {
+            background: rgba(212, 165, 116, 0.2);
+            transform: translateX(5px);
+        }
+
+        /* ===== ADMIN LOGIN MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--primary-dark), #2d1b3d);
+            margin: 5% auto;
+            padding: 2rem;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            color: var(--accent-gold);
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: var(--accent-purple);
+        }
+
+        .modal-content h2 {
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== PRODUCTS SECTION ===== */
+        .products-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(212, 165, 116, 0.05));
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .discount-badge {
+            background: var(--success);
+            color: var(--primary-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .vip-product {
+            position: relative;
+        }
+
+        .vip-lock {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .modules-grid, .subscription-plans {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .plan-card.premium {
+                transform: scale(1);
+            }
+
+            .plan-card.premium:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🛍️ STYLEBAZAAR</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#modules">Shop</a></li>
+            <li><a href="#subscription">Subscribe</a></li>
+            <li><a href="#vip">VIP</a></li>
+            <li><button class="subscription-btn" onclick="openSubscriptionModal()">Subscribe Now</button></li>
+            <li><button onclick="openAdminLogin()">Admin</button></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>✨ STYLEBAZAAR ✨</h1>
+            <p>Your Ultimate Premium Fashion & Lifestyle Destination</p>
+            <p style="font-size: 1rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 1.5rem;">
+                Elevate Your Style • Discover Exclusive Collections • Join Elite Members
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('#modules')">Explore Collections</button>
+                <button class="btn btn-secondary" onclick="openSubscriptionModal()">Subscribe for 10% OFF</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE RANGE FILTER BOX -->
+    <div class="price-filter-box">
+        <h3>💰 Filter by Price</h3>
+        <div class="price-input-group">
+            <input type="number" id="minPrice" placeholder="Min Price" value="0">
+            <span>-</span>
+            <input type="number" id="maxPrice" placeholder="Max Price" value="10000">
+        </div>
+        <div class="price-range-slider">
+            <div class="range-labels">
+                <span id="minLabel">$0</span>
+                <span id="maxLabel">$10000</span>
+            </div>
+            <input type="range" id="priceRange" min="0" max="10000" value="10000">
+        </div>
+        <button class="filter-btn" onclick="applyPriceFilter()">Apply Filter</button>
+    </div>
+
+    <!-- MODULES SECTION -->
+    <section class="modules" id="modules">
+        <h2 class="section-title">🌟 Our Collections</h2>
+        <div class="modules-grid">
+            <!-- Clothing -->
+            <div class="module-card" onclick="openModule('clothing')">
+                <div class="module-icon">👔</div>
+                <h3>Clothing</h3>
+                <p>Discover trendy outfits for men and women</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold);">Premium Fashion Collection</p>
+                <button>Browse</button>
+            </div>
+
+            <!-- Shoes -->
+            <div class="module-card" onclick="openModule('shoes')">
+                <div class="module-icon">👞</div>
+                <h3>Shoes</h3>
+                <p>Step into elegance with our shoe collection</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold);">For Every Occasion</p>
+                <button>Browse</button>
+            </div>
+
+            <!-- Jewelry -->
+            <div class="module-card" onclick="openModule('jewelry')">
+                <div class="module-icon">💎</div>
+                <h3>Jewelry</h3>
+                <p>Exquisite pieces for special moments</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold);">Luxury Collection</p>
+                <button>Browse</button>
+            </div>
+
+            <!-- Perfumes -->
+            <div class="module-card" onclick="openModule('perfumes')">
+                <div class="module-icon">🌸</div>
+                <h3>Perfumes</h3>
+                <p>Captivating fragrances for men and women</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold);">Signature Scents</p>
+                <button>Browse</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBSCRIPTION SECTION -->
+    <section class="subscription-section" id="subscription">
+        <h2 class="section-title">💳 Subscription Plans</h2>
+        <div class="subscription-plans">
+            <!-- Basic Plan -->
+            <div class="plan-card">
+                <h3>Basic Member</h3>
+                <div class="plan-price">Free<span>/Forever</span></div>
+                <ul class="plan-features">
+                    <li>Browse All Collections</li>
+                    <li>Product Information</li>
+                    <li>Updates & Newsletters</li>
+                </ul>
+                <button class="subscribe-btn" onclick="alert('Already a member!')">Get Started</button>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="plan-card premium">
+                <div class="plan-badge">⭐ MOST POPULAR</div>
+                <h3>Premium Member</h3>
+                <div class="plan-price">₹99<span>/Month</span></div>
+                <ul class="plan-features">
+                    <li>✓ 10% OFF on Everything</li>
+                    <li>✓ Early Access to New Items</li>
+                    <li>✓ Free Shipping</li>
+                    <li>✓ AI Personal Shopping Brain</li>
+                    <li>✓ Priority Support</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openSubscriptionModal()">Subscribe Now</button>
+            </div>
+
+            <!-- VIP Elite Plan -->
+            <div class="plan-card">
+                <div class="plan-badge">👑 VIP ELITE</div>
+                <h3>VIP Elite</h3>
+                <div class="plan-price">₹499<span>/Month</span></div>
+                <ul class="plan-features">
+                    <li>✓ 20% OFF on Everything</li>
+                    <li>✓ Exclusive Secret Products</li>
+                    <li>✓ VIP Customer Service</li>
+                    <li>✓ Advanced AI Assistant</li>
+                    <li>✓ Monthly Gift</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openSubscriptionModal()">Join Elite</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP SECRET LAYER SECTION -->
+    <section class="vip-section" id="vip">
+        <h2 class="section-title">🔐 VIP Secret Layer Unlocked</h2>
+        <div class="vip-content">
+            <div class="vip-badge">✨ EXCLUSIVE ACCESS ✨</div>
+            <h3>Hidden VIP Deals</h3>
+            <p>
+                🎁 Unlock secret products, exclusive deals, and limited-edition items available only to our VIP members!
+            </p>
+            <p>
+                Gain access through your subscription activity. More interactions = More unlocked rewards!
+            </p>
+            <p style="font-size: 0.95rem; color: var(--accent-gold);">
+                Gamified system rewards loyal customers with hidden treasures 🎮✨
+            </p>
+            <button class="btn btn-primary" style="margin-top: 1rem; display: inline-block;" onclick="openSubscriptionModal()">
+                Become VIP Member
+            </button>
+        </div>
+    </section>
+
+    <!-- AI SHOPPING ASSISTANT SECTION -->
+    <section class="ai-section">
+        <h2 class="section-title">🤖 AI Personal Shopping Brain</h2>
+        <div class="ai-card">
+            <div class="ai-icon">🧠✨</div>
+            <h3>Smart Style Assistant</h3>
+            <p>
+                Your personal AI shopping companion learns your style preferences, body type, and fashion taste to suggest perfect outfits and products!
+            </p>
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <strong>📊 Pattern Learning</strong>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Learns from your purchases</p>
+                </div>
+                <div class="ai-feature">
+                    <strong>🎨 Style Match</strong>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Perfect outfit combinations</p>
+                </div>
+                <div class="ai-feature">
+                    <strong>💡 Smart Recommendations</strong>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Personalized suggestions daily</p>
+                </div>
+                <div class="ai-feature">
+                    <strong>⏰ Trend Alert</strong>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Latest fashion trends</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem; display: inline-block;" onclick="openSubscriptionModal()">
+                Activate AI Assistant
+            </button>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section class="products-section">
+        <h2 class="section-title">🛍️ Featured Products In Stock</h2>
+        <div class="products-grid">
+            <!-- Clothing - Men -->
+            <div class="product-card">
+                <div class="product-image">👔</div>
+                <div class="product-info">
+                    <div class="product-name">Premium Cotton Shirt (Men)</div>
+                    <div class="product-price">₹1,299</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>15 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Clothing - Women -->
+            <div class="product-card">
+                <div class="product-image">👗</div>
+                <div class="product-info">
+                    <div class="product-name">Elegant Dress (Women)</div>
+                    <div class="product-price">₹2,499</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>22 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Shoes - Men -->
+            <div class="product-card">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">Classic Sneakers (Men)</div>
+                    <div class="product-price">₹2,899</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>18 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Shoes - Women -->
+            <div class="product-card">
+                <div class="product-image">👠</div>
+                <div class="product-info">
+                    <div class="product-name">Heeled Pumps (Women)</div>
+                    <div class="product-price">₹3,499</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>12 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Jewelry - Men -->
+            <div class="product-card">
+                <div class="product-image">⌚</div>
+                <div class="product-info">
+                    <div class="product-name">Luxury Watch (Men)</div>
+                    <div class="product-price">₹8,999</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>8 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Jewelry - Women -->
+            <div class="product-card">
+                <div class="product-image">💎</div>
+                <div class="product-info">
+                    <div class="product-name">Diamond Necklace (Women)</div>
+                    <div class="product-price">₹12,999</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>5 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Perfume - Men -->
+            <div class="product-card">
+                <div class="product-image">🌫️</div>
+                <div class="product-info">
+                    <div class="product-name">Eau de Cologne (Men)</div>
+                    <div class="product-price">₹1,899</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>25 units</strong></p>
+                </div>
+            </div>
+
+            <!-- Perfume - Women -->
+            <div class="product-card">
+                <div class="product-image">🌸</div>
+                <div class="product-info">
+                    <div class="product-name">Floral Perfume (Women)</div>
+                    <div class="product-price">₹2,299</div>
+                    <div class="discount-badge">✓ 10% OFF for Members</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>20 units</strong></p>
+                </div>
+            </div>
+
+            <!-- VIP Exclusive Product 1 -->
+            <div class="product-card vip-product">
+                <div class="vip-lock">🔒</div>
+                <div class="product-image">👑</div>
+                <div class="product-info">
+                    <div class="product-name">VIP Exclusive Blazer</div>
+                    <div class="product-price">₹5,999</div>
+                    <div class="discount-badge">✓ 20% OFF VIP Only</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>4 units</strong></p>
+                    <p style="font-size: 0.8rem; color: var(--accent-gold);">🔐 VIP Members Only</p>
+                </div>
+            </div>
+
+            <!-- VIP Exclusive Product 2 -->
+            <div class="product-card vip-product">
+                <div class="vip-lock">🔒</div>
+                <div class="product-image">✨</div>
+                <div class="product-info">
+                    <div class="product-name">Limited Edition Sunglasses</div>
+                    <div class="product-price">₹4,499</div>
+                    <div class="discount-badge">✓ 20% OFF VIP Only</div>
+                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Stock: <strong>3 units</strong></p>
+                    <p style="font-size: 0.8rem; color: var(--accent-gold);">🔐 VIP Members Only</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBSCRIPTION MODAL -->
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSubscriptionModal()">&times;</span>
+            <h2>✨ Subscribe to STYLEBAZAAR</h2>
+            <form onsubmit="handleSubscription(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Plan</label>
+                    <select style="width: 100%; padding: 0.8rem; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-light);" required>
+                        <option value="" disabled selected>Choose a plan</option>
+                        <option value="premium">Premium Member - ₹99/Month</option>
+                        <option value="vip">VIP Elite - ₹499/Month</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>✓ Get 10% OFF on all purchases</label>
+                    <label>✓ Access to AI Shopping Assistant</label>
+                    <label>✓ Exclusive VIP Deals & Secret Products</label>
+                </div>
+                <button type="submit" class="form-submit">Complete Subscription</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAdminLogin()">&times;</span>
+            <h2>Admin Panel</h2>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>Admin ID</label>
+                    <input type="text" placeholder="Enter Admin ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD ITEM MODAL (Admin) -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddItem()">&times;</span>
+            <h2>➕ Add New Item</h2>
+            <form onsubmit="handleAddItem(event)">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" placeholder="Enter item name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select style="width: 100%; padding: 0.8rem; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-light);" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="jewelry">Jewelry</option>
+                        <option value="perfumes">Perfumes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select style="width: 100%; padding: 0.8rem; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-light);" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="men">Men</option>
+                        <option value="women">Women</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" placeholder="Enter price" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Enter product description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="isVIP"> Mark as VIP Exclusive
+                    </label>
+                </div>
+                <button type="submit" class="form-submit">Add Item to Store</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>STYLEBAZAAR is your premium destination for fashion, jewelry, and lifestyle products with exclusive VIP perks and AI-powered personal shopping.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#modules">Collections</a></li>
+                    <li><a href="#subscription">Subscriptions</a></li>
+                    <li><a href="#vip">VIP Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#" onclick="openModule('clothing')">👔 Clothing</a></li>
+                    <li><a href="#" onclick="openModule('shoes')">👞 Shoes</a></li>
+                    <li><a href="#" onclick="openModule('jewelry')">💎 Jewelry</a></li>
+                    <li><a href="#" onclick="openModule('perfumes')">🌸 Perfumes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Returns & Shipping</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 STYLEBAZAAR. All rights reserved. | Premium Fashion & Lifestyle | Crafted with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== SUBSCRIPTION MODAL FUNCTIONS =====
+        function openSubscriptionModal() {
+            document.getElementById('subscriptionModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSubscriptionModal() {
+            document.getElementById('subscriptionModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSubscription(event) {
+            event.preventDefault();
+            alert('✨ Thank you for subscribing! Welcome to STYLEBAZAAR Premium 🎉\n\n✓ 10% OFF activated\n✓ AI Assistant ready\n✓ VIP Access unlocked');
+            closeSubscriptionModal();
+        }
+
+        // ===== ADMIN LOGIN FUNCTIONS =====
+        function openAdminLogin() {
+            document.getElementById('adminModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            // Simple demo - use admin/password
+            const inputs = event.target.querySelectorAll('input');
+            const id = inputs[0].value;
+            const password = inputs[1].value;
+
+            if (id === 'admin' && password === 'password') {
+                alert('✓ Admin Login Successful! Opening Item Management...');
+                closeAdminLogin();
+                document.getElementById('addItemModal').style.display = 'block';
+            } else {
+                alert('❌ Invalid credentials. Use: admin / password');
+            }
+        }
+
+        // ===== ADD ITEM FUNCTIONS =====
+        function closeAddItem() {
+            document.getElementById('addItemModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleAddItem(event) {
+            event.preventDefault();
+            alert('✓ Item added successfully to the store!');
+            event.target.reset();
+            closeAddItem();
+        }
+
+        // ===== PRICE FILTER FUNCTIONS =====
+        function updatePriceLabels() {
+            const range = document.getElementById('priceRange').value;
+            const max = document.getElementById('maxPrice').value;
+
+            document.getElementById('maxLabel').textContent = '$' + range;
+            document.getElementById('priceRange').max = max;
+        }
+
+        function applyPriceFilter() {
+            const min = document.getElementById('minPrice').value;
+            const max = document.getElementById('maxPrice').value;
+            alert(`🔍 Filtering products between ₹${min} - ₹${max}`);
+        }
+
+        document.getElementById('priceRange').addEventListener('input', updatePriceLabels);
+        document.getElementById('maxPrice').addEventListener('change', updatePriceLabels);
+
+        // ===== MODULE FUNCTIONS =====
+        function openModule(moduleName) {
+            alert(`🛍️ Opening ${moduleName.charAt(0).toUpperCase() + moduleName.slice(1)} Collection...\n\nFor Men & Women | Premium Quality | Best Prices`);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        function scrollToSection(sectionId) {
+            const element = document.querySelector(sectionId);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== CLOSE MODALS ON OUTSIDE CLICK =====
+        window.onclick = function(event) {
+            const subscriptionModal = document.getElementById('subscriptionModal');
+            const adminModal = document.getElementById('adminModal');
+            const addItemModal = document.getElementById('addItemModal');
+
+            if (event.target === subscriptionModal) {
+                subscriptionModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (event.target === adminModal) {
+                adminModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (event.target === addItemModal) {
+                addItemModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // ===== ADD SMOOTH SCROLL BEHAVIOR =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== ANIMATION ON SCROLL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.module-card, .plan-card, .product-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        console.log('✨ STYLEBAZAAR - Premium Fashion & Lifestyle Platform Loaded Successfully!');
+    </script>
+</body>
+</html> 
